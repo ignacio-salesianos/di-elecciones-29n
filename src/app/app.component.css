@@ -1,0 +1,452 @@
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- cabecera */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.sub {
+  color: var(--muted);
+  max-width: 62ch;
+  line-height: 1.5;
+}
+
+.countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 0.75rem 1.1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.countdown .big {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- tarjetas */
+.cards {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(4, 1fr) 1.1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.cards > * {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.day strong {
+  font-size: 1rem;
+}
+
+/* "Viernes, 20 de noviembre": mayúscula solo en la primera letra */
+.day strong::first-letter {
+  text-transform: uppercase;
+}
+
+.event {
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+
+.day .muted {
+  font-size: 0.82rem;
+}
+
+.party {
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-top: 4px solid var(--c);
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.party:hover {
+  transform: translateY(-2px);
+}
+
+.party.off {
+  opacity: 0.35;
+}
+
+.party .name {
+  font-weight: 800;
+  color: var(--c);
+}
+
+.party .vote {
+  font-size: 1.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.party .vote small {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.party .meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.up {
+  color: #3ddc97;
+}
+
+.down {
+  color: #ff7b7b;
+}
+
+.party .seats {
+  font-size: 0.82rem;
+  margin-top: 0.2rem;
+}
+
+.party .seats small {
+  color: var(--muted);
+}
+
+.bloc .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.88rem;
+}
+
+.bloc .row strong {
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bloc .majority {
+  color: #3ddc97;
+}
+
+.bloc .muted {
+  font-size: 0.75rem;
+}
+
+/* ---------------------------------------------------------------- controles */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}
+
+.segmented {
+  display: flex;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.segmented button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.segmented button.active {
+  background: var(--accent);
+  color: #10141c;
+  font-weight: 700;
+}
+
+.slider,
+.select {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.slider input {
+  accent-color: var(--accent);
+  width: 120px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.check input {
+  accent-color: var(--accent);
+}
+
+select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+}
+
+/* ---------------------------------------------------------------- gráfica */
+.chart-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 0.5rem 0.5rem;
+  height: 780px;
+}
+
+.legend-help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0.6rem 0.25rem 2.5rem;
+  align-items: center;
+}
+
+.legend-help i {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.3rem;
+}
+
+.legend-help .line {
+  width: 18px;
+  height: 3px;
+  background: var(--text);
+  border-radius: 2px;
+}
+
+.legend-help .bar {
+  width: 2px;
+  height: 12px;
+  background: var(--muted);
+}
+
+.legend-help .dots {
+  width: 18px;
+  border-top: 2px dotted var(--muted);
+}
+
+/* ---------------------------------------------------------------- sesgo de encuestadoras */
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.house {
+  margin-bottom: 2.5rem;
+}
+
+.house .sub {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.house-list {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+}
+
+.house-row {
+  display: grid;
+  grid-template-columns: 210px 90px 1fr 54px 90px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+.house-row:last-child {
+  border-bottom: none;
+}
+
+.house-row.partisan .who {
+  color: var(--muted);
+}
+
+.who small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.n,
+.lead {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.dev {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-track {
+  position: relative;
+  height: 12px;
+}
+
+.bar-track .axis {
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  bottom: -4px;
+  width: 1px;
+  background: #ffffff40;
+}
+
+.bar-track .bar {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 3px;
+}
+
+.bar.pp {
+  background: #1d8fe1;
+}
+
+.bar.psoe {
+  background: #ef3340;
+}
+
+/* ---------------------------------------------------------------- notas */
+.notes {
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.notes h2 {
+  color: var(--text);
+}
+
+.notes ul {
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.notes strong {
+  color: var(--text);
+}
+
+.source a {
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .day,
+  .bloc {
+    grid-column: span 2;
+  }
+
+  .chart-card {
+    height: 640px;
+  }
+
+  .house-row {
+    grid-template-columns: 1fr 50px;
+    grid-template-areas: 'who dev' 'bar bar';
+  }
+
+  .house-row .n,
+  .house-row .lead {
+    display: none;
+  }
+
+  .who {
+    grid-area: who;
+  }
+
+  .dev {
+    grid-area: dev;
+  }
+
+  .bar-track {
+    grid-area: bar;
+  }
+}

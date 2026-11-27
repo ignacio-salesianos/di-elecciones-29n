@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out-tsc/
+.angular/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Configuración local de Claude Code
+.claude/

@@ -1,0 +1,203 @@
+<main class="page">
+  <!-- ============================================================ CABECERA -->
+  <header class="top">
+    <div>
+      <p class="eyebrow">Elecciones generales · domingo 29 de noviembre de 2026</p>
+      <h1>29N: así llegan los partidos según las encuestas</h1>
+      <p class="sub">
+        Media de {{ store.polls.length }} encuestas publicadas entre el 4 de septiembre y el 25 de noviembre,
+        hecha con <strong>lightweight-charts</strong> de TradingView.
+      </p>
+    </div>
+    <div class="countdown" [class.today]="store.daysToElection <= 0">
+      <span class="big">{{ countdown() }}</span>
+      <span>Colegios abiertos de 9:00 a 20:00</span>
+    </div>
+  </header>
+
+  <!-- ============================================================ TARJETAS (siguen al cursor) -->
+  @let f = store.focus();
+  <section class="cards" aria-live="polite">
+    <div class="day">
+      <span class="label">{{ store.hoverDay() ? 'Día bajo el cursor' : 'Última media' }}</span>
+      <strong>{{ formatDay(f.day) }}</strong>
+      @if (f.event) {
+        <span class="event">📍 {{ f.event.label }}</span>
+      } @else if (f.isFuture) {
+        <span class="event">Sin encuestas: están prohibidas desde el 24 de noviembre</span>
+      } @else {
+        <span class="muted">{{ f.polls }} {{ f.polls === 1 ? 'encuesta publicada' : 'encuestas publicadas' }} ese día</span>
+      }
+    </div>
+
+    @for (p of f.parties; track p.id) {
+      <button
+        class="party"
+        [class.off]="!store.visible()[p.id]"
+        [style.--c]="p.color"
+        (click)="store.toggleParty(p.id)"
+        [attr.aria-pressed]="store.visible()[p.id]"
+        [title]="store.visible()[p.id] ? 'Ocultar ' + p.name : 'Mostrar ' + p.name"
+      >
+        <span class="name">{{ p.name }}</span>
+        @if (p.vote !== null) {
+          <span class="vote">{{ p.vote | number: '1.1-1' }}<small> %</small></span>
+          <span class="meta">
+            @if (p.change30 !== null) {
+              <span [class.up]="p.change30 > 0.05" [class.down]="p.change30 < -0.05">
+                {{ p.change30 > 0 ? '▲' : p.change30 < 0 ? '▼' : '=' }} {{ p.change30 | number: '1.1-1' }} en 30 días
+              </span>
+            }
+            <span>2023: {{ p.vote2023 | number: '1.1-1' }} %</span>
+          </span>
+          @if (p.seats !== null) {
+            <span class="seats">≈ {{ p.seats | number: '1.0-0' }} escaños <small>(2023: {{ p.seats2023 }})</small></span>
+          }
+        } @else {
+          <span class="vote muted">—</span>
+        }
+      </button>
+    }
+
+    <div class="bloc">
+      <span class="label">Bloques (escaños)</span>
+      @if (f.right !== null) {
+        <span class="row">
+          <span>PP + Vox</span>
+          <strong [class.majority]="f.right >= majority">{{ f.right | number: '1.0-0' }}</strong>
+        </span>
+        <span class="row">
+          <span>PSOE + Sumar</span>
+          <strong>{{ f.left | number: '1.0-0' }}</strong>
+        </span>
+        <span class="muted">Mayoría absoluta: {{ majority }}</span>
+      } @else {
+        <span class="muted">—</span>
+      }
+    </div>
+  </section>
+
+  <!-- ============================================================ CONTROLES -->
+  <section class="controls">
+    <div class="segmented" role="group" aria-label="Periodo">
+      @for (r of ranges; track r.id) {
+        <button [class.active]="store.rangePreset() === r.id" (click)="store.rangePreset.set(r.id)">{{ r.label }}</button>
+      }
+    </div>
+
+    <label class="slider">
+      <span>Media de <strong>{{ windowDraft() }}</strong> días</span>
+      <input type="range" min="3" max="21" step="1"
+        [value]="store.windowDays()"
+        (input)="windowDraft.set(value($event))"
+        (change)="store.windowDays.set(value($event))" />
+    </label>
+
+    <label class="check">
+      <input type="checkbox" [checked]="store.onePerPollster()" (change)="store.onePerPollster.set(checked($event))" />
+      Una encuesta por encuestadora
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="store.includePartisan()" (change)="store.includePartisan.set(checked($event))" />
+      Incluir sondeos de partidos
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="store.showRanges()" (change)="store.showRanges.set(checked($event))" />
+      Rango diario
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="store.show2023()" (change)="store.show2023.set(checked($event))" />
+      Resultado 2023
+    </label>
+
+    <label class="select">
+      <span>Destacar encuestadora</span>
+      <select [value]="store.highlightPollster() ?? ''" (change)="setHighlight($event)">
+        <option value="">— ninguna —</option>
+        @for (name of store.pollsters(); track name) {
+          <option [value]="name">{{ name }}</option>
+        }
+      </select>
+    </label>
+  </section>
+
+  <!-- ============================================================ GRÁFICA -->
+  <section class="chart-card">
+    <app-tracker-chart />
+  </section>
+
+  <p class="legend-help">
+    <span><i class="line"></i> media de encuestas</span>
+    <span><i class="bar"></i> mínimo–máximo de las encuestas de ese día</span>
+    <span><i class="dots"></i> resultado de 2023</span>
+    <span>▼ momentos clave</span>
+    <span class="muted">Rueda del ratón = zoom · arrastrar = moverse · arrastra las líneas entre paneles para cambiar su tamaño · pincha en un partido de arriba para ocultarlo</span>
+  </p>
+
+  <!-- ============================================================ SESGO DE CADA ENCUESTADORA -->
+  <section class="house">
+    <h2>¿Hacia dónde tira cada encuestadora?</h2>
+    <p class="sub">
+      Ventaja PP − PSOE que da cada una, comparada con la media de encuestas de esos mismos días.
+      A la derecha, más favorable al PP que la media; a la izquierda, más favorable al PSOE.
+    </p>
+    <div class="house-list">
+      @for (h of store.houseEffects(); track h.pollster) {
+        <div class="house-row" [class.partisan]="h.partisan">
+          <span class="who">
+            {{ h.pollster }}
+            @if (h.partisan) {
+              <small>(sondeo de partido)</small>
+            }
+          </span>
+          <span class="n">{{ h.polls }} {{ h.polls === 1 ? 'encuesta' : 'encuestas' }}</span>
+          <span class="bar-track">
+            <span class="axis"></span>
+            <span
+              class="bar"
+              [class.pp]="h.deviation >= 0"
+              [class.psoe]="h.deviation < 0"
+              [style.width.%]="(Math.abs(h.deviation) / maxDeviation()) * 50"
+              [style.left.%]="h.deviation >= 0 ? 50 : 50 - (Math.abs(h.deviation) / maxDeviation()) * 50"
+            ></span>
+          </span>
+          <span class="dev">{{ h.deviation > 0 ? '+' : '' }}{{ h.deviation | number: '1.1-1' }}</span>
+          <span class="lead muted">da PP {{ h.lead > 0 ? '+' : '' }}{{ h.lead | number: '1.1-1' }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ============================================================ METODOLOGÍA Y FUENTES -->
+  <footer class="notes">
+    <h2>Cómo se calcula</h2>
+    <ul>
+      <li>
+        <strong>Media de encuestas:</strong> para cada día se usan las encuestas de los últimos {{ store.windowDays() }} días
+        (fecha = fin del trabajo de campo), ponderadas por tamaño de muestra (raíz cuadrada, con tope en 5.000)
+        y por antigüedad.
+      </li>
+      <li>
+        <strong>Una por encuestadora:</strong> de cada empresa solo cuenta su encuesta más reciente; si no, los
+        <em>tracking</em> diarios (40dB, SW Demoscopia…) pesarían muchísimo más que el resto.
+      </li>
+      <li>
+        <strong>Sondeos de partidos</strong> (encargados por PSOE, PP o Vox): fuera de la media salvo que se marquen.
+      </li>
+      <li>
+        <strong>Escaños de los bloques:</strong> suma de las medias de escaños que dan las encuestas. PSOE + Sumar no
+        incluye a sus socios (ERC, Junts, Bildu, PNV…), que no aparecen en los datos.
+      </li>
+      <li>
+        <strong>Sin encuestas desde el 24 de noviembre:</strong> la ley electoral (art. 69.7 LOREG) prohíbe publicarlas
+        los cinco días anteriores a la votación.
+      </li>
+    </ul>
+    <p class="source">
+      Datos: tabla de intención de voto de
+      <a [href]="sourceUrl" target="_blank" rel="noopener">Wikipedia · Opinion polling for the 2026 Spanish general election</a>
+      (consultada el {{ retrieved }}). Resultado de 2023: Ministerio del Interior.
+      Gráficas: <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a>.
+    </p>
+  </footer>
+</main>
